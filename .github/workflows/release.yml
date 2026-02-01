@@ -39,8 +39,9 @@ jobs:
       - name: Prepare module.json for release
         run: |
           VERSION="${{ steps.release_event.outputs.version || steps.release_manual.outputs.version }}"
+          TAG="${{ steps.release_event.outputs.tag || steps.release_manual.outputs.tag }}"
           sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" module.json
-          sed -i "s|/releases/download/[^\"]*module.zip|/releases/download/$VERSION/module.zip|" module.json
+          sed -i "s|/releases/download/[^\"]*module.zip|/releases/download/$TAG/module.zip|" module.json
 
       - name: Create module zip
         run: |
