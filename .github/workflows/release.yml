@@ -14,7 +14,7 @@ jobs:
 
       - name: Get version and upload URL (release event)
         if: github.event_name == 'release'
-        id: release
+        id: release_event
         run: |
           VERSION="${GITHUB_REF#refs/tags/v}"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
@@ -23,7 +23,7 @@ jobs:
 
       - name: Get version and upload URL (manual run — latest release)
         if: github.event_name == 'workflow_dispatch'
-        id: release
+        id: release_manual
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -37,7 +37,7 @@ jobs:
 
       - name: Prepare module.json for release
         run: |
-          VERSION="${{ steps.release.outputs.version }}"
+          VERSION="${{ steps.release_event.outputs.version || steps.release_manual.outputs.version }}"
           sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" module.json
           sed -i "s|/releases/download/[^\"]*module.zip|/releases/download/$VERSION/module.zip|" module.json
 
@@ -49,16 +49,18 @@ jobs:
 
       - name: Upload module.json to release
         run: |
+          UPLOAD_URL="${{ steps.release_event.outputs.upload_url || steps.release_manual.outputs.upload_url }}"
           curl -sS -X POST \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Content-Type: application/json" \
             --data-binary @module.json \
-            "${{ steps.release.outputs.upload_url }}?name=module.json"
+            "${UPLOAD_URL}?name=module.json"
 
       - name: Upload module.zip to release
         run: |
+          UPLOAD_URL="${{ steps.release_event.outputs.upload_url || steps.release_manual.outputs.upload_url }}"
           curl -sS -X POST \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Content-Type: application/zip" \
             --data-binary @build/module.zip \
-            "${{ steps.release.outputs.upload_url }}?name=module.zip"
+            "${UPLOAD_URL}?name=module.zip"
