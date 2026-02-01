@@ -9,9 +9,9 @@
       "url": "https://github.com/IEricos"
     }
   ],
-  "url": "https://github.com/IEricos/artifex",
-  "manifest": "https://github.com/IEricos/artifex/releases/latest/download/module.json",
-  "download": "https://github.com/IEricos/artifex/releases/download/1.0.0/module.zip",
+  "url": "https://github.com/DarkEric/Artifex",
+  "manifest": "https://github.com/DarkEric/Artifex/releases/latest/download/module.json",
+  "download": "https://github.com/DarkEric/Artifex/releases/download/1.0.0/module.zip",
   "compatibility": {
     "minimum": "13",
     "verified": "13"

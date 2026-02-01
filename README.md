@@ -9,7 +9,7 @@ Foundry VTT module — crafting system for dnd5e (recipe book, crafting queue, s
 ## Installation
 
 1. In Foundry: **Add-on Modules** → **Install Module**
-2. Manifest URL: `https://github.com/IEricos/artifex/releases/latest/download/module.json`
+2. Manifest URL: `https://github.com/DarkEric/Artifex/releases/latest/download/module.json`
 3. Enable the module in your world.
 
 ## Features
