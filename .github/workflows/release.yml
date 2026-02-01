@@ -33,17 +33,17 @@ jobs:
           cd build && zip -r module.zip artifex
 
       - name: Upload module.json to release
-        uses: softprops/upload-release-asset@v1
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ./module.json
-          asset_name: module.json
-          asset_content_type: application/json
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data-binary @module.json \
+            "${{ github.event.release.upload_url }}?name=module.json"
 
       - name: Upload module.zip to release
-        uses: softprops/upload-release-asset@v1
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ./build/module.zip
-          asset_name: module.zip
-          asset_content_type: application/zip
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @build/module.zip \
+            "${{ github.event.release.upload_url }}?name=module.zip"
