@@ -5,6 +5,9 @@ on:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,28 +15,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Get version and upload URL (release event)
+      - name: Get version and tag (release event)
         if: github.event_name == 'release'
         id: release_event
         run: |
-          VERSION="${GITHUB_REF#refs/tags/v}"
+          TAG="${GITHUB_REF#refs/tags/}"
+          VERSION="${TAG#v}"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "upload_url=${{ github.event.release.upload_url }}" >> $GITHUB_OUTPUT
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
           echo "Artifex $VERSION (from release)"
 
-      - name: Get version and upload URL (manual run — latest release)
+      - name: Get version and tag (manual run — latest release)
         if: github.event_name == 'workflow_dispatch'
         id: release_manual
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          R=$(gh release view latest --json tagName,uploadUrl -q '.tagName + " " + .uploadUrl')
-          VERSION="${R%% *}"
-          VERSION="${VERSION#v}"
-          UPLOAD_URL="${R#* }"
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "upload_url=$UPLOAD_URL" >> $GITHUB_OUTPUT
-          echo "Artifex $VERSION (latest release)"
+          R=$(gh release view latest --json tagName -q '.tagName')
+          echo "tag=$R" >> $GITHUB_OUTPUT
+          echo "version=${R#v}" >> $GITHUB_OUTPUT
+          echo "Artifex ${R#v} (latest release)"
 
       - name: Prepare module.json for release
         run: |
@@ -47,20 +48,9 @@ jobs:
           cp -r applications lang lib templates artifex.css artifex.mjs module.json build/artifex/
           cd build && zip -r module.zip artifex
 
-      - name: Upload module.json to release
+      - name: Upload assets to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          UPLOAD_URL="${{ steps.release_event.outputs.upload_url || steps.release_manual.outputs.upload_url }}"
-          curl -sS -X POST \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Content-Type: application/json" \
-            --data-binary @module.json \
-            "${UPLOAD_URL}?name=module.json"
-
-      - name: Upload module.zip to release
-        run: |
-          UPLOAD_URL="${{ steps.release_event.outputs.upload_url || steps.release_manual.outputs.upload_url }}"
-          curl -sS -X POST \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Content-Type: application/zip" \
-            --data-binary @build/module.zip \
-            "${UPLOAD_URL}?name=module.zip"
+          TAG="${{ steps.release_event.outputs.tag || steps.release_manual.outputs.tag }}"
+          gh release upload "$TAG" module.json build/module.zip --clobber
