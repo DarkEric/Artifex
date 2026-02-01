@@ -3,6 +3,7 @@ name: Release
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -11,18 +12,32 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Get version
-        id: version
+      - name: Get version and upload URL (release event)
+        if: github.event_name == 'release'
+        id: release
         run: |
           VERSION="${GITHUB_REF#refs/tags/v}"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "Building Artifex $VERSION"
+          echo "upload_url=${{ github.event.release.upload_url }}" >> $GITHUB_OUTPUT
+          echo "Artifex $VERSION (from release)"
+
+      - name: Get version and upload URL (manual run — latest release)
+        if: github.event_name == 'workflow_dispatch'
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=$(gh release view latest --json tagName,uploadUrl -q '.tagName + " " + .uploadUrl')
+          VERSION="${R%% *}"
+          VERSION="${VERSION#v}"
+          UPLOAD_URL="${R#* }"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "upload_url=$UPLOAD_URL" >> $GITHUB_OUTPUT
+          echo "Artifex $VERSION (latest release)"
 
       - name: Prepare module.json for release
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          REPO="${{ github.repository }}"
-          # Update version and download URL in module.json
+          VERSION="${{ steps.release.outputs.version }}"
           sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" module.json
           sed -i "s|/releases/download/[^\"]*module.zip|/releases/download/$VERSION/module.zip|" module.json
 
@@ -38,7 +53,7 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Content-Type: application/json" \
             --data-binary @module.json \
-            "${{ github.event.release.upload_url }}?name=module.json"
+            "${{ steps.release.outputs.upload_url }}?name=module.json"
 
       - name: Upload module.zip to release
         run: |
@@ -46,4 +61,4 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Content-Type: application/zip" \
             --data-binary @build/module.zip \
-            "${{ github.event.release.upload_url }}?name=module.zip"
+            "${{ steps.release.outputs.upload_url }}?name=module.zip"
