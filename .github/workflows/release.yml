@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF#refs/tags/v}"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Building Artifex $VERSION"
+
+      - name: Prepare module.json for release
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          REPO="${{ github.repository }}"
+          # Update version and download URL in module.json
+          sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" module.json
+          sed -i "s|/releases/download/[^\"]*module.zip|/releases/download/$VERSION/module.zip|" module.json
+
+      - name: Create module zip
+        run: |
+          mkdir -p build/artifex
+          cp -r applications lang lib templates artifex.css artifex.mjs module.json build/artifex/
+          cd build && zip -r module.zip artifex
+
+      - name: Upload module.json to release
+        uses: softprops/upload-release-asset@v1
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./module.json
+          asset_name: module.json
+          asset_content_type: application/json
+
+      - name: Upload module.zip to release
+        uses: softprops/upload-release-asset@v1
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./build/module.zip
+          asset_name: module.zip
+          asset_content_type: application/zip

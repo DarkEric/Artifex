@@ -1,0 +1,580 @@
+/* Artifex - Crafting module */
+
+.artifex .window-title icon {
+  margin-right: 4px;
+}
+
+/* Single root so Foundry flex doesn't stretch the first child to half window */
+.artifex .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.artifex .artifex-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.artifex .artifex-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-light-2);
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.artifex .artifex-tab {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 4px 10px;
+  font-size: 0.85em;
+  cursor: pointer;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text-dark-6);
+  white-space: nowrap;
+}
+
+.artifex .artifex-tab.active {
+  background: var(--color-border-highlight);
+  color: var(--color-text-dark-1);
+  font-weight: 600;
+}
+
+.artifex .artifex-tab:hover:not(.active) {
+  background: var(--color-border-light-1);
+}
+
+.artifex .artifex-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.artifex .artifex-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border-light-2);
+}
+
+.artifex .artifex-panel-header .artifex-open-queue {
+  margin-left: auto;
+}
+
+.artifex .artifex-panel {
+  display: none;
+}
+
+.artifex .artifex-panel.active {
+  display: block;
+}
+
+.artifex .recipe-list,
+.artifex .queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.artifex .recipe-list li,
+.artifex .queue-list tr {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border-light-1);
+}
+
+.artifex .recipe-list li.recipe-entry:hover {
+  background: transparent;
+  box-shadow: inset 3px 0 0 var(--color-border-highlight);
+}
+
+/* Recipe entry: content left, actions right (no overlap) */
+.artifex .recipe-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border-light-1);
+  min-height: 0;
+}
+
+.artifex .recipe-entry-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.artifex .recipe-entry-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.artifex .recipe-entry-actions button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-dark-3);
+  border-radius: 4px;
+  background: var(--color-bg-dark-2);
+  color: var(--color-text-dark-6);
+  cursor: pointer;
+}
+
+.artifex .recipe-entry-actions button:hover {
+  background: var(--color-border-light-2);
+  color: var(--color-text-dark-1);
+}
+
+.artifex .recipe-entry-empty {
+  display: block;
+  padding: 12px;
+  color: var(--color-text-dark-4);
+}
+
+/* Recipe header: result image + name */
+.artifex .recipe-entry-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.artifex .recipe-result-slot {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-bg-dark-2);
+  border: 1px solid var(--color-border-dark-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artifex .recipe-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.artifex .recipe-item-placeholder {
+  color: var(--color-text-dark-4);
+  font-size: 1.5em;
+}
+
+.artifex .recipe-entry-title {
+  font-weight: bold;
+  font-size: 1em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Recipe details block */
+.artifex .recipe-entry-details {
+  padding-left: 0;
+  font-size: 0.9em;
+  color: var(--color-text-dark-5);
+}
+
+.artifex .recipe-detail-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 4px;
+}
+
+.artifex .recipe-detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.artifex .recipe-detail-label {
+  flex: 0 0 auto;
+  font-weight: 600;
+  color: var(--color-text-dark-4);
+}
+
+.artifex .recipe-ingredients-inline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.artifex .recipe-ingredient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  background: var(--color-bg-dark-2);
+  border-radius: 4px;
+  border: 1px solid var(--color-border-dark-2);
+}
+
+.artifex .recipe-item-img-small {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.artifex .recipe-ingredient-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artifex .recipe-ingredient-qty {
+  color: var(--color-text-dark-4);
+  font-size: 0.9em;
+}
+
+.artifex .recipe-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  background: var(--color-bg-dark-2);
+  border-radius: 4px;
+  border: 1px solid var(--color-border-dark-2);
+}
+
+.artifex .recipe-detail-stats .recipe-detail-label {
+  margin-right: 2px;
+}
+
+.artifex .artifex-form-group {
+  margin-bottom: 10px;
+}
+
+.artifex .artifex-form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.artifex .artifex-form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.artifex .artifex-form-row .artifex-form-group {
+  flex: 1 1 120px;
+}
+
+/* Drop zones (squares like character sheet item slots) */
+.artifex .artifex-drop-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.artifex .artifex-drop-row .artifex-form-group {
+  flex: 0 0 auto;
+}
+
+.artifex .artifex-drop-slot {
+  width: 64px;
+  height: 64px;
+  border: 2px dashed var(--color-border-dark-3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-dark-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.artifex .artifex-drop-slot:hover,
+.artifex .artifex-drop-slot.artifex-drop-over {
+  border-color: var(--color-border-highlight);
+  background: var(--color-bg-dark-3);
+}
+
+.artifex .artifex-drop-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-dark-4);
+  font-size: 0.75em;
+  text-align: center;
+  padding: 4px;
+}
+
+.artifex .artifex-drop-placeholder i {
+  font-size: 1.5em;
+}
+
+.artifex .artifex-drop-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.artifex .artifex-drop-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border: none;
+}
+
+.artifex .artifex-drop-name {
+  font-size: 0.7em;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.artifex .artifex-drop-clear {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: rgba(0,0,0,0.5);
+  color: var(--color-text-light-1);
+  cursor: pointer;
+  font-size: 0.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artifex .artifex-drop-clear:hover {
+  background: var(--color-border-highlight);
+}
+
+.artifex .artifex-drop-slot-add {
+  flex-shrink: 0;
+}
+
+.artifex .artifex-ingredients-list {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.artifex .artifex-ingredient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--color-bg-dark-2);
+  border-radius: 4px;
+  border: 1px solid var(--color-border-dark-2);
+}
+
+.artifex .artifex-ingredient .artifex-drop-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.artifex .artifex-ingredient-qty {
+  width: 48px;
+  padding: 2px 4px;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.artifex .artifex-ingredient .artifex-drop-name {
+  flex: 1;
+  font-size: 0.9em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artifex .artifex-ingredient .artifex-drop-clear {
+  position: static;
+  width: 24px;
+  height: 24px;
+}
+
+.artifex .artifex-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.artifex .artifex-actions button,
+.artifex .artifex-panel button[data-action="open-queue"] {
+  padding: 4px 8px;
+  font-size: 0.85em;
+  border-radius: 3px;
+}
+
+.artifex .artifex-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.artifex .artifex-table th,
+.artifex .artifex-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-light-1);
+}
+
+.artifex .artifex-table th {
+  font-weight: bold;
+  background: var(--color-border-light-2);
+}
+
+.artifex .job-status-active { color: var(--color-text-dark-5); }
+.artifex .job-status-cancelled { color: var(--color-text-dark-3); text-decoration: line-through; }
+.artifex .job-status-completed { color: green; }
+
+.artifex .artifex-progress-cell {
+  vertical-align: middle;
+}
+.artifex .artifex-progress-cell .artifex-chat-circles {
+  margin-left: 0;
+}
+
+.artifex .rest-craft-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* Chat messages (crafting start / progress / cancel / completion) */
+.artifex-chat-message,
+.message-content .artifex-chat-message {
+  margin: 0.25em 0;
+}
+.artifex-chat-title,
+.message-content .artifex-chat-title {
+  margin: 0 0 0.5em 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+.artifex-chat-title i,
+.message-content .artifex-chat-title i {
+  opacity: 0.9;
+}
+.artifex-chat-body,
+.message-content .artifex-chat-body {
+  margin-top: 0.5em;
+}
+.artifex-chat-circles-line,
+.message-content .artifex-chat-circles-line {
+  margin: 0.25em 0 0 0;
+  font-size: 1.1em;
+  letter-spacing: 0.15em;
+}
+
+/* Progress circles (chat and queue) — fixed size so they always show */
+.artifex-chat-circles,
+.message-content .artifex-chat-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 0.25em;
+  vertical-align: middle;
+}
+.artifex-chat-circle,
+.message-content .artifex-chat-circle {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  min-height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-dark-3);
+  background: var(--color-bg-dark-1);
+  flex-shrink: 0;
+}
+.artifex-chat-circle-filled,
+.message-content .artifex-chat-circle-filled {
+  background: var(--color-border-highlight);
+  border-color: var(--color-border-highlight);
+}
+
+/* Item card in chat */
+.message-content .artifex-chat-card-wrap {
+  display: inline-block;
+  margin-top: 0.25em;
+}
+.message-content .artifex-chat-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 0.6em;
+  background: var(--color-bg-dark-2);
+  border: 1px solid var(--color-border-dark-2);
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  max-width: 280px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.message-content a.artifex-chat-card:hover {
+  background: var(--color-bg-dark-3);
+  border-color: var(--color-border-highlight);
+  color: inherit;
+}
+.message-content .artifex-chat-card-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 4px;
+  border: none;
+  flex-shrink: 0;
+}
+.message-content .artifex-chat-card-name {
+  font-size: 0.9em;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* DC and result appended to crafting roll in chat */
+.message-content .artifex-roll-dc-result {
+  margin-top: 0.35em;
+  font-size: 0.9em;
+  color: var(--color-text-dark-5);
+  border-left: 3px solid var(--color-border-dark-2);
+  padding-left: 0.5em;
+}

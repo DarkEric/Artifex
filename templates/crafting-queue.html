@@ -1,0 +1,40 @@
+<div class="artifex-queue">
+  {{#if isGM}}
+  <div class="artifex-actions">
+    <button type="button" data-action="check-all"><i class="fas fa-dice-d20"></i> {{L.CheckAll}}</button>
+  </div>
+  {{/if}}
+  <table class="artifex-table">
+    <thead>
+      <tr>
+        <th>{{L.Recipe}}</th>
+        <th>{{L.Crafter}}</th>
+        <th>{{L.Progress}}</th>
+        <th>{{L.Status}}</th>
+        {{#if isGM}}
+        <th></th>
+        {{/if}}
+      </tr>
+    </thead>
+    <tbody>
+      {{#each jobs}}
+      <tr data-job-id="{{this.jobId}}" class="{{this.statusClass}}">
+        <td>{{this.recipeName}}</td>
+        <td>{{this.actorName}}</td>
+        <td>{{this.successCount}} / {{this.requiredSuccesses}}</td>
+        <td>{{this.statusLabel}}</td>
+        {{#if ../isGM}}
+        <td>
+          {{#if this.isActive}}
+          <button type="button" data-action="check-one" title="{{../L.Check}}"><i class="fas fa-dice-d20"></i></button>
+          <button type="button" data-action="cancel-job" title="{{../L.Cancel}}"><i class="fas fa-times"></i></button>
+          {{/if}}
+        </td>
+        {{/if}}
+      </tr>
+      {{else}}
+      <tr><td colspan="5">{{L.NoJobs}}</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

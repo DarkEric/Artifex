@@ -1,0 +1,11 @@
+# IDE / local
+.cursor/
+.vscode/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Plan / scratch (optional: remove if you want PLAN.md in repo)
+# PLAN.md

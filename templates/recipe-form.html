@@ -1,0 +1,75 @@
+<form class="artifex-recipe-form">
+  <div class="artifex-drop-row">
+    <div class="artifex-form-group">
+      <label>{{L.ResultItem}}</label>
+      <div class="artifex-drop-slot" data-drop="result" title="{{L.DropResultItem}}">
+        {{#if resultItem}}
+        <div class="artifex-drop-item" data-uuid="{{resultItemUuid}}">
+          <img src="{{resultItem.img}}" alt="" class="artifex-drop-icon" />
+          <span class="artifex-drop-name">{{resultItem.name}}</span>
+          <button type="button" class="artifex-drop-clear" data-clear="result" title="{{L.Clear}}"><i class="fas fa-times"></i></button>
+        </div>
+        {{else}}
+        <div class="artifex-drop-placeholder"><i class="fas fa-hand-holding"></i><span>{{L.DropResultItem}}</span></div>
+        {{/if}}
+      </div>
+      <input type="hidden" name="resultItemUuid" value="{{resultItemUuid}}" />
+    </div>
+    <div class="artifex-form-group">
+      <label>{{L.Tools}}</label>
+      <div class="artifex-drop-slot" data-drop="tools" title="{{L.DropTools}}">
+        {{#if toolsItem}}
+        <div class="artifex-drop-item" data-uuid="{{toolsUuid}}">
+          <img src="{{toolsItem.img}}" alt="" class="artifex-drop-icon" />
+          <span class="artifex-drop-name">{{toolsItem.name}}</span>
+          <button type="button" class="artifex-drop-clear" data-clear="tools" title="{{L.Clear}}"><i class="fas fa-times"></i></button>
+        </div>
+        {{else}}
+        <div class="artifex-drop-placeholder"><i class="fas fa-toolbox"></i><span>{{L.DropTools}}</span></div>
+        {{/if}}
+      </div>
+      <input type="hidden" name="toolsUuid" value="{{toolsUuid}}" />
+    </div>
+  </div>
+
+  <div class="artifex-form-group">
+    <label>{{L.Ingredients}}</label>
+    <div class="artifex-drop-slot artifex-drop-slot-add" data-drop="ingredient" title="{{L.DropIngredient}}">
+      <div class="artifex-drop-placeholder"><i class="fas fa-plus"></i><span>{{L.AddIngredient}}</span></div>
+    </div>
+    <ul class="artifex-ingredients-list">
+      {{#each ingredientsList}}
+      <li class="artifex-ingredient" data-index="{{@index}}">
+        <img src="{{this.img}}" alt="" class="artifex-drop-icon" />
+        <input type="number" name="ingredientQty-{{@index}}" value="{{this.quantity}}" min="1" class="artifex-ingredient-qty" title="{{../L.Quantity}}" />
+        <span class="artifex-drop-name">{{this.name}}</span>
+        <input type="hidden" name="ingredientUuid-{{@index}}" value="{{this.itemUuid}}" />
+        <button type="button" class="artifex-drop-clear" data-remove-ingredient="{{@index}}" title="{{../L.Remove}}"><i class="fas fa-times"></i></button>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  <div class="artifex-form-group">
+    <label>{{L.SkillOrTool}}</label>
+    <select name="checkValue">
+      {{#each checkOptions}}
+      <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="artifex-form-row">
+    <div class="artifex-form-group">
+      <label>{{L.DC}}</label>
+      <input type="number" name="dc" value="{{dc}}" min="1" />
+    </div>
+    <div class="artifex-form-group">
+      <label>{{L.RequiredSuccesses}}</label>
+      <input type="number" name="requiredSuccesses" value="{{requiredSuccesses}}" min="1" />
+    </div>
+  </div>
+  <div class="artifex-actions">
+    <button type="submit"><i class="fas fa-check"></i> {{L.Save}}</button>
+    <button type="button" data-action="cancel"><i class="fas fa-times"></i> {{L.Cancel}}</button>
+  </div>
+</form>

@@ -1,0 +1,26 @@
+{
+  "id": "artifex",
+  "title": "Artifex",
+  "description": "Crafting system for dnd5e similar to Solasta: recipe book, crafting queue, skill or tool checks, long rest cycle, and chat progress.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "IEricos",
+      "url": "https://github.com/IEricos"
+    }
+  ],
+  "url": "https://github.com/IEricos/artifex",
+  "manifest": "https://github.com/IEricos/artifex/releases/latest/download/module.json",
+  "download": "https://github.com/IEricos/artifex/releases/download/1.0.0/module.zip",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "esmodules": ["artifex.mjs"],
+  "styles": ["artifex.css"],
+  "systems": ["dnd5e"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "ru", "name": "Russian", "path": "lang/ru.json" }
+  ]
+}

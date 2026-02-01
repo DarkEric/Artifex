@@ -1,0 +1,71 @@
+<div class="artifex-body">
+<div class="artifex-content">
+  <div class="artifex-panel active" data-panel="recipes">
+    <div class="artifex-panel-header">
+      {{#if isGM}}
+      <div class="artifex-actions">
+        <button type="button" data-action="create-recipe"><i class="fas fa-plus"></i> {{L.CreateRecipe}}</button>
+      </div>
+      {{/if}}
+      <button type="button" class="artifex-open-queue" data-action="open-queue"><i class="fas fa-list"></i> {{L.OpenCraftingQueue}}</button>
+    </div>
+    <ul class="recipe-list">
+      {{#each recipes}}
+      <li class="recipe-entry" data-recipe-id="{{this.id}}">
+        <div class="recipe-entry-content">
+          <div class="recipe-entry-header">
+            <div class="recipe-result-slot">
+              {{#if this.resultItem.img}}
+              <img class="recipe-item-img" src="{{this.resultItem.img}}" alt="" />
+              {{else}}
+              <span class="recipe-item-placeholder"><i class="fas fa-flask"></i></span>
+              {{/if}}
+            </div>
+            <div class="recipe-entry-title">{{this.name}}</div>
+          </div>
+          <div class="recipe-entry-details">
+            {{#if this.ingredientsDisplay.length}}
+            <div class="recipe-detail-row">
+              <span class="recipe-detail-label">{{../L.Ingredients}}:</span>
+              <ul class="recipe-ingredients-inline">
+                {{#each this.ingredientsDisplay}}
+                <li class="recipe-ingredient-chip">
+                  {{#if this.img}}<img class="recipe-item-img-small" src="{{this.img}}" alt="" />{{/if}}
+                  <span class="recipe-ingredient-name">{{this.name}}</span>
+                  <span class="recipe-ingredient-qty">×{{this.quantity}}</span>
+                </li>
+                {{/each}}
+              </ul>
+            </div>
+            {{/if}}
+            {{#if this.toolsItem}}
+            <div class="recipe-detail-row">
+              <span class="recipe-detail-label">{{../L.Tools}}:</span>
+              <span class="recipe-tool-chip">
+                {{#if this.toolsItem.img}}<img class="recipe-item-img-small" src="{{this.toolsItem.img}}" alt="" />{{/if}}
+                <span>{{this.toolsItem.name}}</span>
+              </span>
+            </div>
+            {{/if}}
+            <div class="recipe-detail-row recipe-detail-stats">
+              <span class="recipe-detail-label">{{../L.SkillOrTool}}:</span> <span>{{this.skillLabel}}</span>
+              <span class="recipe-detail-label">{{../L.DC}}:</span> <span>{{this.dc}}</span>
+              <span class="recipe-detail-label">{{../L.RequiredSuccesses}}:</span> <span>{{this.requiredSuccesses}}</span>
+            </div>
+          </div>
+        </div>
+        {{#if ../isGM}}
+        <div class="recipe-entry-actions">
+          <button type="button" data-action="edit-recipe" title="{{../L.Edit}}"><i class="fas fa-edit"></i></button>
+          <button type="button" data-action="delete-recipe" title="{{../L.Delete}}"><i class="fas fa-trash"></i></button>
+          <button type="button" data-action="create-item" title="{{../L.CreateItem}}"><i class="fas fa-hammer"></i></button>
+        </div>
+        {{/if}}
+      </li>
+      {{else}}
+      <li class="recipe-entry recipe-entry-empty">{{L.NoRecipes}}</li>
+      {{/each}}
+    </ul>
+  </div>
+</div>
+</div>
