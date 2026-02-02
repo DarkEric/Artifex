@@ -427,6 +427,40 @@
   height: 24px;
 }
 
+.artifex .artifex-craft-estimate {
+  margin: 10px 0;
+  padding: 8px 10px;
+  background: var(--color-bg-dark-2);
+  border: 1px solid var(--color-border-dark-2);
+  border-radius: 4px;
+}
+.artifex .artifex-estimate-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-text-dark-4);
+}
+.artifex .artifex-estimate-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.9em;
+}
+.artifex .artifex-estimate-stats [data-stat] strong {
+  color: var(--color-text-dark-1);
+}
+
+.artifex .artifex-form-group-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.artifex .artifex-checkbox {
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .artifex .artifex-actions {
   display: flex;
   gap: 6px;

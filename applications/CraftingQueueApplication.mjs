@@ -111,12 +111,14 @@ export class CraftingQueueApplication extends HandlebarsApplicationMixin(Applica
     const actor = await fromUuid(job.actorUuid);
     if (!actor) return;
     const dc = job.recipeSnapshot?.dc ?? 10;
-    const { roll, total } = await rollRecipeCheck(actor, job.recipeSnapshot);
+    const { roll, total, isCritical20 } = await rollRecipeCheck(actor, job.recipeSnapshot);
     if (roll && typeof total === "number" && total >= dc) {
-        const completed = await incrementJobSuccess(jobId);
+        const critDouble = !!game.settings.get("artifex", "critical20DoubleSuccess");
+        const successCount = isCritical20 && critDouble ? 2 : 1;
+        const completed = await incrementJobSuccess(jobId, successCount);
         ui.notifications?.info(game.i18n.format("Artifex.Success", { name: job.recipeSnapshot?.name }));
         if (!completed) {
-          const nextCount = job.successCount + 1;
+          const nextCount = job.successCount + successCount;
           let resultItem = { name: job.recipeSnapshot?.name ?? job.recipeId };
           try {
             const ref = await fromUuid(job.recipeSnapshot?.resultItemUuid);

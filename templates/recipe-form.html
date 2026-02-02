@@ -68,6 +68,25 @@
       <input type="number" name="requiredSuccesses" value="{{requiredSuccesses}}" min="1" />
     </div>
   </div>
+  <div class="artifex-form-row">
+    <div class="artifex-form-group">
+      <label>{{L.EstimatedModifier}}</label>
+      <input type="number" name="estimatedModifier" value="{{estimatedModifier}}" />
+    </div>
+    <div class="artifex-form-group artifex-form-group-checkboxes">
+      <label>{{L.RollMode}}</label>
+      <label class="artifex-checkbox"><input type="checkbox" name="advantage" {{#if advantage}}checked{{/if}} /> {{L.Advantage}}</label>
+      <label class="artifex-checkbox"><input type="checkbox" name="disadvantage" {{#if disadvantage}}checked{{/if}} /> {{L.Disadvantage}}</label>
+    </div>
+  </div>
+  <div class="artifex-craft-estimate" data-estimate>
+    <div class="artifex-estimate-label">{{L.CraftEstimate}}</div>
+    <div class="artifex-estimate-stats">
+      <span data-stat="avgRolls">{{L.AvgRolls}}: <strong>—</strong></span>
+      <span data-stat="chanceSuccess">{{L.ChanceSuccess}}: <strong>—</strong>%</span>
+      <span data-stat="chanceCrit">{{L.ChanceCrit}}: <strong>—</strong>%</span>
+    </div>
+  </div>
   <div class="artifex-actions">
     <button type="submit"><i class="fas fa-check"></i> {{L.Save}}</button>
     <button type="button" data-action="cancel"><i class="fas fa-times"></i> {{L.Cancel}}</button>

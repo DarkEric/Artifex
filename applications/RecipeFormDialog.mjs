@@ -4,6 +4,7 @@
  */
 
 import { generateId } from "../lib/data.mjs";
+import { calculateCraftingWithCrits } from "../lib/craftCalc.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -135,6 +136,9 @@ export class RecipeFormDialog extends HandlebarsApplicationMixin(ApplicationV2) 
       checkOptions,
       dc: r?.dc ?? 10,
       requiredSuccesses: r?.requiredSuccesses ?? 3,
+      estimatedModifier: r?.estimatedModifier ?? 0,
+      advantage: !!r?.advantage,
+      disadvantage: !!r?.disadvantage,
       L: {
         ResultItem: L("Artifex.ResultItem"),
         Ingredients: L("Artifex.Ingredients"),
@@ -142,6 +146,14 @@ export class RecipeFormDialog extends HandlebarsApplicationMixin(ApplicationV2) 
         SkillOrTool: L("Artifex.SkillOrTool"),
         DC: L("Artifex.DC"),
         RequiredSuccesses: L("Artifex.RequiredSuccesses"),
+        EstimatedModifier: L("Artifex.EstimatedModifier"),
+        RollMode: L("Artifex.RollMode"),
+        Advantage: L("Artifex.Advantage"),
+        Disadvantage: L("Artifex.Disadvantage"),
+        CraftEstimate: L("Artifex.CraftEstimate"),
+        AvgRolls: L("Artifex.AvgRolls"),
+        ChanceSuccess: L("Artifex.ChanceSuccess"),
+        ChanceCrit: L("Artifex.ChanceCrit"),
         Save: L("Artifex.Save"),
         Cancel: L("Cancel"),
         DropResultItem: L("Artifex.DropResultItem"),
@@ -204,6 +216,38 @@ export class RecipeFormDialog extends HandlebarsApplicationMixin(ApplicationV2) 
     });
 
     this._bindDragDrop(content);
+    this._bindEstimateInputs(content);
+  }
+
+  _bindEstimateInputs(root) {
+    const block = root.querySelector?.("[data-estimate]");
+    if (!block) return;
+    const inputs = ["dc", "requiredSuccesses", "estimatedModifier", "advantage", "disadvantage"];
+    const update = () => {
+      const form = root.querySelector("form");
+      if (!form) return;
+      const dc = parseInt(form.querySelector("[name=dc]")?.value, 10) || 10;
+      const required = parseInt(form.querySelector("[name=requiredSuccesses]")?.value, 10) || 1;
+      const modifier = parseInt(form.querySelector("[name=estimatedModifier]")?.value, 10) || 0;
+      let adv = !!form.querySelector("[name=advantage]")?.checked;
+      let dis = !!form.querySelector("[name=disadvantage]")?.checked;
+      if (adv && dis) adv = dis = false; // D&D 5e: both cancel out → normal roll
+      const res = calculateCraftingWithCrits(dc, modifier, required, adv, dis);
+      const avgEl = block.querySelector("[data-stat=avgRolls] strong");
+      const succEl = block.querySelector("[data-stat=chanceSuccess] strong");
+      const critEl = block.querySelector("[data-stat=chanceCrit] strong");
+      if (avgEl) avgEl.textContent = res.avgRolls === Infinity ? "—" : res.avgRolls;
+      if (succEl) succEl.textContent = res.chanceAnySuccess;
+      if (critEl) critEl.textContent = res.chanceCrit;
+    };
+    for (const name of inputs) {
+      const el = root.querySelector(`[name=${name}]`);
+      if (el) {
+        el.addEventListener("input", update);
+        el.addEventListener("change", update);
+      }
+    }
+    update();
   }
 
   _bindDragDrop(root) {
@@ -300,7 +344,10 @@ export class RecipeFormDialog extends HandlebarsApplicationMixin(ApplicationV2) 
       checkToolUuid,
       skillId,
       dc: parseInt(form.querySelector("[name=dc]")?.value, 10) || 10,
-      requiredSuccesses: parseInt(form.querySelector("[name=requiredSuccesses]")?.value, 10) || 1
+      requiredSuccesses: parseInt(form.querySelector("[name=requiredSuccesses]")?.value, 10) || 1,
+      estimatedModifier: parseInt(form.querySelector("[name=estimatedModifier]")?.value, 10) || 0,
+      advantage: !!form.querySelector("[name=advantage]")?.checked,
+      disadvantage: !!form.querySelector("[name=disadvantage]")?.checked
     };
     this._resolve(this.resolved);
   }
